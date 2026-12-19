@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JIYO TRADE CALC V4 - USD/IDR</title>
+<title>JIYO TRADE CALC - USD/IDR</title>
 <style>
     * { box-sizing: border-box; }
   body { font-family: sans-serif; background: #0a0e17; color: white; padding: 15px; margin: 0; }
@@ -166,6 +166,41 @@ function hitung() {
     safe.innerHTML = "✅ AMAN! SL lo ("+sl.toLocaleString('en-US')+") masih diatas Likuidasi ("+liq.toLocaleString('en-US')+").";
   }
 }
+   // --- KALKULATOR NYICIL ---
+function hitungNyicil(){
+  let h1 = parseFloat(document.getElementById('nh1').value)||0;
+  let m1 = parseFloat(document.getElementById('nm1').value)||0;
+  let h2 = parseFloat(document.getElementById('nh2').value)||0;
+  let m2 = parseFloat(document.getElementById('nm2').value)||0;
+  let h3 = parseFloat(document.getElementById('nh3').value)||0;
+  let m3 = parseFloat(document.getElementById('nm3').value)||0;
+
+  let k1 = h1>0 ? m1/h1 : 0;
+  let k2 = h2>0 ? m2/h2 : 0;
+  let k3 = h3>0 ? m3/h3 : 0;
+
+  let totalModal = m1+m2+m3;
+  let totalKoin = k1+k2+k3;
+  let rata = totalKoin>0 ? totalModal/totalKoin : 0;
+
+  document.getElementById('hasil-nyicil').style.display='block';
+  document.getElementById('hasil-nyicil').innerHTML =
+  "Total Modal: $" + totalModal.toFixed(2) + "<br>" +
+  "Total Koin: " + totalKoin.toFixed(5) + " BTC<br>" +
+  "<b>Harga Rata-rata Lo: $" + rata.toLocaleString('en-US') + "</b><br>" +
+  "<small style='color:#888'>Kalo harga sekarang diatas ini, lo UNTUNG!</small>";
+     }
 </script>
+   <div class="card">
+  <h2>💰 Kalkulator Nyicil</h2>
+  <label>Beli 1 - Harga</label><input id="nh1" type="number" value="44000">
+  <label>Beli 1 - Modal ($)</label><input id="nm1" type="number" value="5">
+  <label>Beli 2 - Harga</label><input id="nh2" type="number" value="46000">
+  <label>Beli 2 - Modal ($)</label><input id="nm2" type="number" value="5">
+  <label>Beli 3 - Harga</label><input id="nh3" type="number" value="45000">
+  <label>Beli 3 - Modal ($)</label><input id="nm3" type="number" value="5">
+  <button onclick="hitungNyicil()">HITUNG NYICIL</button>
+  <div id="hasil-nyicil" class="result" style="display:none"></div>
+   </div>
 </body>
 </html>
